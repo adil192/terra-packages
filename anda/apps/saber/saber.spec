@@ -1,11 +1,15 @@
 %global appid   com.adilhanney.saber
 
+%global submodule_submodules_flutter ae9b586f34a8443573f82ef57c3bf914a908cbf7
+
 Name:           saber
 Version:        1.38.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        The cross-platform notes app built for handwriting
 License:        GPL-3.0-only
 URL:            https://github.com/saber-notes/saber
+Source0:        %{url}/archive/refs/tags/v%{version}/saber-%{version}.tar.gz
+Source1:        https://github.com/flutter/flutter/archive/%{submodule_submodules_flutter}/flutter-%{submodule_submodules_flutter}.tar.gz
 
 Packager:       Adil Hanney <adilhanney@disroot.org>
 
@@ -42,10 +46,8 @@ Requires:       zenity
 %{summary}.
 
 %prep
-# Flutter version is pinned as a submodule
-%git_clone %{url} v%{version}
-# Restore Flutter tags
-git -C submodules/flutter fetch --depth=1 origin '+refs/tags/*:refs/tags/*'
+%autosetup -n saber-%{version}
+%submodule_setup submodules/flutter
 
 # Some dependencies require rustup (not just rust)
 rustup-init -y
